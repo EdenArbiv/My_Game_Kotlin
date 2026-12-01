@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@drawable/kitchen_background"
+    tools:context=".MainActivity"
+    >
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:id="@+id/hearts_row"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        android:layout_marginRight="10dp"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentTop="true">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_heart0"
+            android:layout_width="@dimen/heart_dimens"
+            android:layout_height="@dimen/heart_dimens"
+            app:srcCompat="@drawable/heart" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_heart1"
+            android:layout_width="@dimen/heart_dimens"
+            android:layout_height="@dimen/heart_dimens"
+            android:layout_marginHorizontal="@dimen/default_margin"
+            app:srcCompat="@drawable/heart" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_heart2"
+            android:layout_width="@dimen/heart_dimens"
+            android:layout_height="@dimen/heart_dimens"
+            app:srcCompat="@drawable/heart" />
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+    <GridLayout
+        android:id="@+id/game_grid"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/hearts_row"
+        android:layout_above="@id/main_FAB_left"
+        android:layout_marginTop="8dp"
+        android:columnCount="3"
+        android:rowCount="6" />
+
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/main_FAB_left"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        app:collapsedSize="72dp"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.MyGame.RoundFab"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="10dp"
+        android:backgroundTint="@color/green"
+        android:clickable="true"
+        android:textAllCaps="true"
+        android:textColor="@color/text"
+        app:icon="@drawable/leftarrow"
+        app:iconGravity="start"
+        app:iconTint="@color/text"
+        app:iconSize="32dp"/>
+
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/main_FAB_right"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        app:collapsedSize="72dp"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.MyGame.RoundFab"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="10dp"
+        app:cornerRadius="28dp"
+        android:backgroundTint="@color/green"
+        android:clickable="true"
+        android:textAllCaps="true"
+        android:textColor="@color/text"
+        app:iconGravity="start"
+        app:iconTint="@color/text"
+        app:icon="@drawable/rightarrow"
+        app:iconSize="32dp"/>
+
+
+</RelativeLayout>
