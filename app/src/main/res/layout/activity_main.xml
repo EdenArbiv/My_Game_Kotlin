@@ -10,12 +10,25 @@
     android:background="@drawable/kitchen_background"
     tools:context=".MainActivity"
     >
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/main_FAB_back"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentStart="true"
+        android:layout_marginTop="4dp"
+        android:layout_marginStart="4dp"
+        android:contentDescription="@string/game_back_to_menu"
+        app:fabCustomSize="48dp"
+        app:backgroundTint="@color/green"
+        app:srcCompat="@drawable/leftarrow"
+        app:tint="@color/text" />
 
     <androidx.appcompat.widget.LinearLayoutCompat
         android:id="@+id/hearts_row"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="40dp"
+        android:layout_marginTop="55dp"
         android:layout_marginRight="10dp"
         android:layout_alignParentEnd="true"
         android:layout_alignParentTop="true">
@@ -44,11 +57,12 @@
         android:id="@+id/game_grid"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/hearts_row"
         android:layout_above="@id/main_FAB_left"
+        android:layout_below="@id/hearts_row"
         android:layout_marginTop="8dp"
-        android:columnCount="3"
-        android:rowCount="6" />
+        android:layout_marginBottom="10dp"
+        android:columnCount="5"
+        android:rowCount="10" />
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/main_FAB_left"
@@ -86,6 +100,29 @@
         app:iconTint="@color/text"
         app:icon="@drawable/rightarrow"
         app:iconSize="32dp"/>
+
+    <TextView
+        android:id="@+id/main_LBL_distance"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentStart="true"
+        android:layout_marginTop="40dp"
+        android:layout_marginStart="55dp"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/black"
+        />
+
+    <TextView
+        android:id="@+id/main_LBL_score"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/main_LBL_distance"
+        android:layout_alignStart="@id/main_LBL_distance"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/black" />
 
 
 </RelativeLayout>

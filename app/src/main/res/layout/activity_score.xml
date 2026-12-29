@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#FFE8CC"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🏆 טבלת שיאים"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="#593B29"
+        android:gravity="center"
+        android:padding="12dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="10 השיאים הטובים ביותר"
+        android:textSize="16sp"
+        android:textColor="#8C6A4E"
+        android:gravity="center"
+        android:paddingBottom="16dp" />
+
+    <androidx.fragment.app.FragmentContainerView
+        android:name="com.example.my_game.fragments.ScoresFragment"
+        android:id="@+id/score_FCV_scores"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="לחצי על שיא להצגת המיקום שלו"
+        android:textSize="14sp"
+        android:textColor="#8C6A4E"
+        android:gravity="center"
+        android:padding="12dp" />
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/score_FCV_map"
+        android:name="com.example.my_game.fragments.MapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <Button
+        android:id="@+id/score_BTN_back"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#B4DCB3"
+        android:text="חזרה לתפריט הראשי"
+        android:textColor="#28482B"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

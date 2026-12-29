@@ -5,7 +5,15 @@ import com.example.my_game.utilities.Constants.Game.COLS
 import kotlin.random.Random
 class GameManager {
     private val obstacles = Array(ROWS) { BooleanArray(COLS) }
+    private val coinCells = Array(ROWS) { BooleanArray(COLS) }
+    var distance = 0
+        private set
 
+    var coins = 0
+        private set
+
+    val score: Int
+        get() = distance + coins * Constants.Game.COIN_VALUE
     var playerColumn = COLS / 2
         private set
     var lives = Constants.Game.LIVES
@@ -20,6 +28,9 @@ class GameManager {
     fun hasObstacleAt(row: Int, column: Int): Boolean {
         return obstacles[row][column]
     }
+    fun hasCoinAt(row: Int, column: Int): Boolean {
+        return coinCells[row][column]
+    }
 
     fun checkCollision(): Boolean {
         val bottomRow = obstacles.last()
@@ -33,8 +44,24 @@ class GameManager {
     }
     fun loseLife() {
         lives--
-        if (lives <= 0) {
-            lives = Constants.Game.LIVES
+    }
+
+    fun isGameOver(): Boolean {
+        return lives <= 0
+    }
+
+    fun resetGame() {
+        lives = Constants.Game.LIVES
+        playerColumn = COLS / 2
+        distance = 0
+        coins = 0
+
+        for (row in obstacles) {
+            row.fill(false)
+        }
+
+        for (row in coinCells) {
+            row.fill(false)
         }
     }
 
@@ -43,6 +70,16 @@ class GameManager {
         for (row in 0 until ROWS) {
             for (column in 0 until COLS) {
                 flat[row * COLS + column] = obstacles[row][column]
+            }
+        }
+        return flat
+    }
+
+    fun getCoinsState(): BooleanArray {
+        val flat = BooleanArray(ROWS * COLS)
+        for (row in 0 until ROWS) {
+            for (column in 0 until COLS) {
+                flat[row * COLS + column] = coinCells[row][column]
             }
         }
         return flat
@@ -61,9 +98,30 @@ class GameManager {
         }
     }
 
+    fun restoreCoinsState(
+        savedDistance: Int,
+        savedCoins: Int,
+        savedCoinCells: BooleanArray
+    ) {
+        distance = savedDistance
+        coins = savedCoins
+
+        if (savedCoinCells.size == ROWS * COLS) {
+            for (row in 0 until ROWS) {
+                for (column in 0 until COLS) {
+                    coinCells[row][column] =
+                        savedCoinCells[row * COLS + column]
+                }
+            }
+        }
+    }
+
     fun advanceObstacles() {
         moveObstaclesDown()
+        moveCoinsDown()
         spawnNewObstacle()
+        spawnNewCoin()
+        distance++
     }
 
     private fun moveObstaclesDown() {
@@ -81,6 +139,36 @@ class GameManager {
         if (Random.nextBoolean()) {
             val randomColumn = Random.nextInt(COLS)
             topRow[randomColumn] = true
+        }
+    }
+
+    private fun spawnNewCoin() {
+        val topRow = coinCells[0]
+        topRow.fill(false)
+
+        if (Random.nextBoolean()) {
+            val randomColumn = Random.nextInt(COLS)
+
+            if (!obstacles[0][randomColumn]) {
+                topRow[randomColumn] = true
+            }
+        }
+    }
+
+    private fun moveCoinsDown() {
+        for (row in ROWS - 1 downTo 1) {
+            for (column in 0 until COLS) {
+                coinCells[row][column] = coinCells[row - 1][column]
+            }
+        }
+    }
+
+    fun collectCoin() {
+        val bottomRow = coinCells.last()
+
+        if (bottomRow[playerColumn]) {
+            bottomRow[playerColumn] = false
+            coins++
         }
     }
 }
