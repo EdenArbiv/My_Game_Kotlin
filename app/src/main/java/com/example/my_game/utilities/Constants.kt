@@ -34,10 +34,6 @@ object Constants {
         const val LIFECYCLE_TAG: String = "Lifecycle"
     }
 
-    object Timer {
-        const val DELAY: Long = 1_000L
-    }
-
     object GameMode {
         const val KEY = "GAME_MODE"
         const val SLOW = "SLOW"

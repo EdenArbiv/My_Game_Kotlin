@@ -65,37 +65,45 @@ class GameManager {
         }
     }
 
-    fun getObstaclesState(): BooleanArray {
+    private fun flattenMatrix(matrix: Array<BooleanArray>): BooleanArray {
         val flat = BooleanArray(ROWS * COLS)
         for (row in 0 until ROWS) {
             for (column in 0 until COLS) {
-                flat[row * COLS + column] = obstacles[row][column]
+                flat[row * COLS + column] = matrix[row][column]
             }
         }
         return flat
+    }
+
+    fun getObstaclesState(): BooleanArray {
+        return flattenMatrix(obstacles)
     }
 
     fun getCoinsState(): BooleanArray {
-        val flat = BooleanArray(ROWS * COLS)
-        for (row in 0 until ROWS) {
-            for (column in 0 until COLS) {
-                flat[row * COLS + column] = coinCells[row][column]
-            }
-        }
-        return flat
+        return flattenMatrix(coinCells)
     }
 
-    fun restoreState(savedLives: Int, savedPlayerColumn: Int, savedObstacles: BooleanArray) {
-        lives = savedLives.coerceIn(0, Constants.Game.LIVES)
-        playerColumn = savedPlayerColumn.coerceIn(0, COLS - 1)
-
-        if (savedObstacles.size == ROWS * COLS) {
+    private fun restoreMatrix(
+        matrix: Array<BooleanArray>,
+        savedMatrix: BooleanArray
+    ) {
+        if (savedMatrix.size == ROWS * COLS) {
             for (row in 0 until ROWS) {
                 for (column in 0 until COLS) {
-                    obstacles[row][column] = savedObstacles[row * COLS + column]
+                    matrix[row][column] = savedMatrix[row * COLS + column]
                 }
             }
         }
+    }
+
+    fun restoreState(
+        savedLives: Int,
+        savedPlayerColumn: Int,
+        savedObstacles: BooleanArray
+    ) {
+        lives = savedLives.coerceIn(0, Constants.Game.LIVES)
+        playerColumn = savedPlayerColumn.coerceIn(0, COLS - 1)
+        restoreMatrix(obstacles, savedObstacles)
     }
 
     fun restoreCoinsState(
@@ -105,29 +113,22 @@ class GameManager {
     ) {
         distance = savedDistance
         coins = savedCoins
-
-        if (savedCoinCells.size == ROWS * COLS) {
-            for (row in 0 until ROWS) {
-                for (column in 0 until COLS) {
-                    coinCells[row][column] =
-                        savedCoinCells[row * COLS + column]
-                }
-            }
-        }
+        restoreMatrix(coinCells, savedCoinCells)
     }
 
+
     fun advanceObstacles() {
-        moveObstaclesDown()
-        moveCoinsDown()
+        moveDown(obstacles)
+        moveDown(coinCells)
         spawnNewObstacle()
         spawnNewCoin()
         distance++
     }
 
-    private fun moveObstaclesDown() {
+    private fun moveDown(matrix: Array<BooleanArray>) {
         for (row in ROWS - 1 downTo 1) {
             for (column in 0 until COLS) {
-                obstacles[row][column] = obstacles[row - 1][column]
+                matrix[row][column] = matrix[row - 1][column]
             }
         }
     }
@@ -155,13 +156,6 @@ class GameManager {
         }
     }
 
-    private fun moveCoinsDown() {
-        for (row in ROWS - 1 downTo 1) {
-            for (column in 0 until COLS) {
-                coinCells[row][column] = coinCells[row - 1][column]
-            }
-        }
-    }
 
     fun collectCoin() {
         val bottomRow = coinCells.last()
