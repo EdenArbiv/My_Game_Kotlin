@@ -24,6 +24,3 @@ Open the project in Android Studio.
 Add your Google Maps API key to local.properties
 as MAPS_API_KEY and allow location access.
 
-## Author
-
-Eden Arbiv
